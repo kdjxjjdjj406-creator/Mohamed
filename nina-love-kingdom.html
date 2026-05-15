@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>نينا - ملكة قلبي</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4d6d,#ff8fab,#ffc2d1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    z-index:2;
+    padding:30px;
+    backdrop-filter:blur(8px);
+    background:rgba(255,255,255,0.12);
+    border-radius:25px;
+    box-shadow:0 0 25px rgba(0,0,0,0.2);
+    animation:fade 2s ease;
+}
+
+h1{
+    font-size:55px;
+    margin-bottom:15px;
+    text-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+p{
+    font-size:22px;
+    line-height:1.8;
+}
+
+.love{
+    color:#fff0f3;
+    font-weight:bold;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4d6d;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe5ec;
+}
+
+.heart{
+    position:absolute;
+    color:#ffccd5;
+    font-size:25px;
+    animation:float 8s linear infinite;
+}
+
+.flower{
+    position:absolute;
+    font-size:28px;
+    animation:fall 10s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:1;
+    }
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💖 نينا 💖</h1>
+
+    <p>
+        إلى ملكتي ومعشوقتي <span class="love">نينا</span><br>
+        أنتِ أجمل شيء حدث في حياتي 💕<br>
+        كل نبضة في قلبي تنادي باسمك 🌹
+    </p>
+
+    <button onclick="playMusic()">اضغطي هنا يا نينا 🎵</button>
+</div>
+
+<!-- الأغنية -->
+<audio id="music" loop>
+    <source src="https://files.catbox.moe/0omfny.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// تشغيل الأغنية
+function playMusic(){
+    const music = document.getElementById("music");
+
+    music.play()
+    .then(()=>{
+        console.log("music started");
+    })
+    .catch((err)=>{
+        alert("المتصفح منع التشغيل التلقائي، اضغطي مرة ثانية 🎵");
+        console.log(err);
+    });
+}
+
+// إنشاء القلوب
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    heart.style.fontSize=(20+Math.random()*25)+"px";
+
+    document.body.appendChild(heart);
+}
+
+// إنشاء الورود
+for(let i=0;i<20;i++){
+    let flower=document.createElement("div");
+    flower.className="flower";
+    flower.innerHTML="🌹";
+
+    flower.style.left=Math.random()*100+"vw";
+    flower.style.animationDuration=(6+Math.random()*8)+"s";
+    flower.style.fontSize=(20+Math.random()*25)+"px";
+
+    document.body.appendChild(flower);
+}
+
+</script>
+
+</body>
+</html>
